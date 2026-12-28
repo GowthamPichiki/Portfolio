@@ -1,4 +1,5 @@
 import { SectionHeading } from "./SectionHeading";
+import { Link } from "react-router-dom";
 
 export function ProjectCard({ project }) {
   return (
@@ -29,6 +30,7 @@ export function ProjectCard({ project }) {
           </ul>
         )}
         <div className="project-links">
+          <Link to={`/projects/${project.id}`}>View project <span aria-hidden="true">↗</span></Link>
           {project.github && (
             <a href={project.github} target="_blank" rel="noreferrer">
               GitHub <span aria-hidden="true">↗</span>

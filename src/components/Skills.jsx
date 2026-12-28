@@ -17,9 +17,16 @@ export function Skills({ categories }) {
               <h3>{category.name}</h3>
               {category.items.length > 0 ? (
                 <ul className="skill-list">
-                  {category.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
+                  {category.items.map((item) => {
+                    const name = typeof item === "string" ? item : item.name;
+                    const icon = typeof item === "string" ? null : item.icon;
+                    return (
+                      <li key={name}>
+                        {icon && <img className="skill-icon" src={icon} alt="" loading="lazy" />}
+                        <span>{name}</span>
+                      </li>
+                    );
+                  })}
                 </ul>
               ) : (
                 <p className="empty-hint">Add your {category.name.toLowerCase()} here.</p>

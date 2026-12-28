@@ -1,3 +1,9 @@
+import { lazy, Suspense } from "react";
+
+const HeroScene = lazy(() =>
+  import("./HeroScene").then((module) => ({ default: module.HeroScene })),
+);
+
 export function Hero({ profile }) {
   return (
     <section className="hero-section page-shell" id="home" aria-labelledby="hero-title">
@@ -25,29 +31,28 @@ export function Hero({ profile }) {
         </a>
       </div>
 
-      <div className="portrait-wrap">
-        <div className="portrait-frame">
-          {profile.image ? (
-            <img className="portrait-image" src={profile.image} alt={profile.name} />
-          ) : (
-            <div
-              className="portrait-art"
-              role="img"
-              aria-label="Placeholder for your profile photo"
-            >
-              <span className="portrait-sun" />
-              <span className="portrait-figure">
-                <span className="portrait-head" />
-                <span className="portrait-shoulders" />
-              </span>
-              <span className="portrait-caption">YOUR PHOTO</span>
-            </div>
-          )}
+      <div className="hero-visual">
+        <div className="hero-canvas" role="img" aria-label="An interactive three-dimensional scene">
+          <Suspense fallback={<span className="hero-canvas-fallback" />}>
+            <HeroScene />
+          </Suspense>
         </div>
-        <span className="portrait-note">Replace with your photograph</span>
-        <span className="portrait-index" aria-hidden="true">
-          01 / INTRO
+        <span className="hero-visual-index" aria-hidden="true">
+          01 / DIGITAL SPACE
         </span>
+        {profile.image && (
+          <div className="hero-image-tile">
+            <img src={profile.image} alt={profile.name} />
+          </div>
+        )}
+        <div className="hero-visual-card">
+          <span className="hero-visual-dot" aria-hidden="true" />
+          <div className="hero-visual-copy">
+            <strong>{profile.name}</strong>
+            <span>{profile.title}</span>
+          </div>
+          <span className="hero-visual-meta">PORTFOLIO / 2026</span>
+        </div>
       </div>
     </section>
   );

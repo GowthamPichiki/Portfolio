@@ -3,19 +3,20 @@ import { SectionHeading } from "./SectionHeading";
 function RecognitionCard({ item, type }) {
   return (
     <article className="recognition-card">
-      <span className="recognition-icon" aria-hidden="true">
-        {type === "certificate" ? "✳" : "✦"}
-      </span>
-      <div>
-        {item.image && (
-          <img className="certificate-image" src={item.image} alt={`${item.title} certificate`} />
-        )}
+      {item.image ? (
+        <img className="certificate-image" src={item.image} alt={`${item.title} certificate`} />
+      ) : (
+        <span className="recognition-icon" aria-hidden="true">
+          {type === "certificate" ? "PDF" : "✦"}
+        </span>
+      )}
+      <div className="recognition-copy">
         <h3>{item.title}</h3>
         <p>{item.organization}</p>
         <span className="recognition-date">{item.date}</span>
         {item.link && (
           <a className="text-link" href={item.link} target="_blank" rel="noreferrer">
-            View credential <span aria-hidden="true">↗</span>
+            View certificate <span aria-hidden="true">↗</span>
           </a>
         )}
       </div>
